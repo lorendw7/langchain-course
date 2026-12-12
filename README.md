@@ -14,7 +14,7 @@
 |------|------|------|
 | 👋 Hello World | [`project/hello-world`](https://github.com/lorendw7/langchain-course/tree/project/hello-world) | `PromptTemplate` + `ChatOllama` 组成一条链，给一段人物介绍生成摘要和两个有趣事实 |
 | 🔎 Search Agent | [`project/search-agent`](https://github.com/lorendw7/langchain-course/tree/project/search-agent) | 用 `create_agent` + `TavilySearch` 联网搜索，按 `AgentResponse` 结构返回答案和来源网址（模型：`gpt-6-luna`） |
-| 🧠 Agents Under the Hood | [`project/agents-under-the-hood`](https://github.com/lorendw7/langchain-course/tree/project/agents-under-the-hood) | 不用 `create_agent`，手写 agent 循环：`1_` 用 LangChain `bind_tools` 调用工具，`2_` 直接用 `ollama.chat` 的原生 function calling；用 LangSmith `@traceable` 追踪每一步 |
+| 🧠 Agents Under the Hood | [`project/agents-under-the-hood`](https://github.com/lorendw7/langchain-course/tree/project/agents-under-the-hood) | 不用 `create_agent`，手写 agent 循环：`1_` 用 LangChain `bind_tools` 调用工具，`2_` 直接用 `ollama.chat` 的原生 function calling，`3_` 只靠 ReAct 文本提示词和正则解析 `Action` 来调用工具；用 LangSmith `@traceable` 追踪每一步 |
 
 后续练习会继续按 `project/<名称>` 的方式新建分支。
 
@@ -53,6 +53,7 @@ uv run main.py
 ```bash
 uv run 1_agent_loop_langchain_tool_calling.py
 uv run 2_agent_loop_raw_function_calling.py
+uv run 3_raw_react_prompt.py
 ```
 
 每个分支的依赖不同，切换分支后先运行一次 `uv sync`。
