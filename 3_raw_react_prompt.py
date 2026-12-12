@@ -3,7 +3,6 @@ import re
 import ollama
 from dotenv import load_dotenv
 from langsmith import traceable
-from requests import options
 
 load_dotenv()
 
@@ -96,7 +95,7 @@ def run_agent(question: str):
         response = ollama_chat_traced(
             model=MODEL,
             messages=[{"role": "user", "content": full_prompt}],
-            options={"stop":["\Observation"], "temperature": 0}
+            options={"stop":["\nObservation"], "temperature": 0}
         )
         output = response.message.content
         print(f"LLM Output: {output}")
@@ -105,6 +104,8 @@ def run_agent(question: str):
         if final_answer_match:
             final_answer = final_answer_match.group(1).strip()
             print(f"Final Answer: {final_answer}")
+            return final_answer
+            return
 
         action_match = re.search(r"Action: \s*(.+)", output)
         action_input_match = re.search(r"Action Input: \s*(.+)", output)
